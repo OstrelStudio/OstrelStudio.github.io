@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03131a">
+<title>Abysses — Test checklist</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#03131a;color:#e8fbf6;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:0 14px 120px}
+header{position:sticky;top:0;z-index:5;background:#03131a;padding:14px 14px 10px;margin:0 -14px;border-bottom:1px solid #15434d}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:19px;margin:0;color:#6ff7d2}
+.lang{display:flex;border:1px solid #15434d;border-radius:20px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#93bdb7;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+.lang button.on{background:#15434d;color:#e8fbf6}
+.bar{height:8px;background:#0b2a33;border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fb39a,#6ff7d2);transition:width .3s}
+.count{font-size:13px;color:#93bdb7;margin-top:4px}
+.intro{color:#93bdb7;margin:16px 0}
+.card{background:#071f28;border:1px solid #15434d;border-radius:14px;padding:14px;margin:12px 0}
+.card label{display:block;font-size:14px;color:#93bdb7;margin-bottom:6px}
+input,textarea{width:100%;background:#03131a;border:1px solid #1d5662;border-radius:10px;color:#e8fbf6;font:inherit;padding:10px}
+textarea{min-height:64px;resize:vertical}
+details{background:#071f28;border:1px solid #15434d;border-radius:14px;margin:12px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .n{font-weight:400;font-size:13px;color:#93bdb7}
+summary .n.done{color:#6ff7d2}
+.it{border-top:1px solid #0f3640;padding:12px 14px}
+.it p{margin:0 0 10px}
+.ch{display:flex;gap:8px}
+.ch button{flex:1;min-height:44px;border-radius:10px;border:1px solid #1d5662;background:#03131a;color:#cfe9e4;font:inherit;font-size:14px;cursor:pointer}
+.ch button.ok.on{background:#14594a;border-color:#6ff7d2;color:#fff}
+.ch button.ko.on{background:#6b2430;border-color:#ff8a9a;color:#fff}
+.ch button.na.on{background:#22343a;border-color:#93bdb7;color:#fff}
+.it textarea{margin-top:8px;display:none}
+.it.ko textarea{display:block}
+.it.ok p,.it.na p{color:#93bdb7}
+.send{position:fixed;left:0;right:0;bottom:0;background:#03131a;border-top:1px solid #15434d;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.send div{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.send button,.send a{flex:1;min-height:48px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.p{background:#6ff7d2;color:#03131a}.s{background:#15434d;color:#e8fbf6}
+#more{display:none;margin-top:8px}#more.on{display:flex}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#e8fbf6;color:#03131a;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{color:#93bdb7;font-size:13px;margin-top:20px}
+.foot a{color:#6ff7d2}
+</style></head><body>
+<main>
+<header><div class="top"><h1 id="h1"></h1><div class="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></div></div>
+<div class="bar"><i id="bar"></i></div><div class="count" id="count"></div></header>
+<p class="intro" id="intro"></p>
+<div class="card"><label id="lphone"></label><input id="phone" autocomplete="off"></div>
+<div id="list"></div>
+<div class="card"><label id="lnote"></label><textarea id="note"></textarea></div>
+<p class="foot" id="foot"></p>
+</main>
+<div class="send"><div><button class="p" id="go"></button></div><div id="more"><a class="s" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="s" id="mail">E-mail</a><button class="s" id="cp"></button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var D={"en": {"intro": "Thanks for testing Abysses! Tick what works and note what doesn't (with your phone model). To send me your notes: in the game, tap the gear icon → \"Send feedback\", or simply reply to my message.", "secs": [{"title": "DISPLAY", "items": ["The top of the game (light, tide, settings button) is not hidden under the status bar", "The bottom (powers, list) is not hidden under the Android navigation bar", "Status bar icons are readable (light on a dark background)", "The splash screen shows correctly, then the game", "The app icon is the jellyfish"]}, {"title": "GAMEPLAY", "items": ["The tutorial shows: heart → Plankton → tide, then the tips", "Vibrations work, and stop when turned off in Settings", "Sound effects work, and turn off in Settings", "Music starts on the first tap, at a pleasant volume, and turns off in Settings", "Music stops when you leave the game (Home button) and resumes when you come back", "Guided quests at the top of the scene: \"Quest 1/19\", a reward at each step, nothing overflows", "Expedition button (4th button at the bottom): choice of 5 min / 1 h / 4 h, countdown, \"Collect!\" when it's back", "The 4 bottom buttons fit across the screen and stay readable", "Tide change: a wave crosses the screen, \"Wave ×5\" shows, taps earn more for 10 s", "Under the tide bar: \"Coef. … · ×… : species\"; tapping the tide opens the Tide tab (Moon, coefficient, 7 days)", "Great Tide gauge (pearl + number) in the header, golden when it's worth it; tapping it opens the Tide tab", "Great Tide: giant wave, falling pearls, a reward unlocked, then \"Comeback 1/7\" quests", "Goals tab: 3 daily challenges, \"Claim\" works when a challenge is done", "Settings → Statistics displays correctly", "\"Share my reef\" opens the share menu with the picture and text (try WhatsApp/Messages)", "\"Extra large\" text size: nothing overflows or overlaps", "Reduced motion and High contrast change the display as expected", "Back button: closes settings / a window / returns to the Creatures tab", "Back button twice on the Creatures tab: the game goes to the background", "\"Send feedback\" opens the e-mail app with a prefilled message", "Changing the language in Settings reloads the game in the right language"]}, {"title": "PRIVACY", "items": ["Settings → \"Privacy policy\" opens the privacy policy in the browser (English part if the game is in English, French part if it is in French)", "When you come back to the game (Back button), your game is intact", "On the game's Google Play page, the \"Privacy policy\" link leads to the same page", "After \"Dive in\" (first launch), Android asks for notification permission; declining doesn't affect the game"]}, {"title": "SAVING AND TIME AWAY", "items": ["Settings → Transfer my game → \"Copy the code\": the code pastes fine into Notes or a message", "Pasting that code on another phone (or after \"Erase game\"): the game comes back", "Fully closing the app then reopening it: the game is still there", "Coming back after 5 minutes or more: \"Your reef glowed without you\" window", "Reminder notification about 3 h after leaving (if allowed)", "Start a 1 h expedition then leave: \"Your expedition is back\" notification 1 h later", "The next day: daily reward window"]}, {"title": "PACE AND PERFORMANCE", "items": ["First minutes: \"Welcome ×3\" banner, 4 to 5 species discovered in ~10 min", "Tide change: \"High tide ×2\" announcement and ×2 badges on creatures", "Reaching a new zone: big window with a fun fact and a \"Share\" button", "The game stays smooth (no stutter)", "The phone doesn't get unusually hot after 15 minutes", "The battery doesn't drain unusually fast with the screen on"]}], "outro": "Thanks a lot!"}, "fr": {"intro": "Merci de tester Abysses ! Coche ce qui marche, et note ce qui ne marche pas (avec ton modèle de téléphone). Pour m'envoyer tes remarques : dans le jeu, roue dentée → « Donner mon avis », ou réponds simplement à mon message.", "secs": [{"title": "AFFICHAGE", "items": ["Le haut du jeu (lumière, marée, bouton réglages) n'est pas caché sous la barre d'état", "Le bas (pouvoirs, liste) n'est pas caché sous la barre de navigation Android", "Les icônes de la barre d'état sont lisibles (claires sur fond sombre)", "L'écran de démarrage s'affiche correctement, puis le jeu", "L'icône de l'appli est bien la méduse"]}, {"title": "FONCTIONNEMENT", "items": ["Le tutoriel s'affiche : cœur → Plancton → marée, puis les conseils", "Les vibrations marchent, et s'arrêtent quand on les coupe dans Réglages", "Les effets sonores marchent, et se coupent dans Réglages", "La musique démarre au premier toucher, à un volume agréable, et se coupe dans Réglages", "La musique s'arrête quand on quitte le jeu (bouton Accueil) et reprend au retour", "Quêtes guidées en haut de la scène : « Quête 1/19 », récompense à chaque étape, rien ne déborde", "Bouton Expédition (4e bouton en bas) : choix 5 min / 1 h / 4 h, compte à rebours, « Récolter ! » au retour", "Les 4 boutons du bas tiennent sur la largeur et restent lisibles", "Changement de marée : une vague traverse l'écran, « Vague ×5 » s'affiche, les touchers rapportent plus pendant 10 s", "Sous la barre de marée : « Coef. … · ×… : espèces » ; toucher la marée ouvre l'onglet Marée (Lune, coefficient, 7 jours)", "Jauge de Grande Marée (perle + nombre) dans le bandeau, dorée quand ça vaut le coup ; la toucher ouvre l'onglet Marée", "Grande Marée : vague géante, perles qui tombent, récompense débloquée, puis quêtes « Reprise 1/7 »", "Onglet Objectifs : 3 défis du jour, « Récupérer » marche quand un défi est réussi", "Réglages → Statistiques s'affiche correctement", "« Partager mon récif » ouvre le menu de partage avec l'image et le texte (essayer WhatsApp/Messages)", "Taille du texte « Très grand » : rien ne déborde ni ne se chevauche", "Animations réduites et Contraste élevé changent bien l'affichage", "Bouton Retour : ferme les réglages / une fenêtre / revient à l'onglet Créatures", "Bouton Retour 2 fois sur l'onglet Créatures : le jeu passe en arrière-plan", "« Donner mon avis » ouvre l'appli e-mail avec le message prérempli", "Changer la langue dans Réglages recharge le jeu dans la bonne langue"]}, {"title": "CONFIDENTIALITÉ", "items": ["Réglages → « Confidentialité » ouvre la politique de confidentialité dans le navigateur (en français si le jeu est en français, partie anglaise si le jeu est en anglais)", "En revenant dans le jeu (bouton Retour), la partie est intacte", "Sur la page Google Play du jeu, le lien « Règles de confidentialité » mène à la même page", "Après « Plonger » (1er lancement), Android demande l'autorisation des notifications ; refuser ne gêne pas le jeu"]}, {"title": "SAUVEGARDE ET ABSENCE", "items": ["Réglages → Transférer ma partie → « Copier le code » : le code se colle bien dans Notes ou un message", "Coller ce code sur un autre téléphone (ou après « Effacer la partie ») : la partie revient", "Fermer complètement l'appli puis la rouvrir : la partie est bien là", "Revenir après 5 minutes ou plus : fenêtre « Le récif a brillé sans toi »", "Notification de rappel environ 3 h après avoir quitté (si acceptée)", "Lancer une expédition de 1 h puis quitter : notification « Ton expédition est rentrée » 1 h plus tard", "Le lendemain : fenêtre de récompense quotidienne"]}, {"title": "RYTHME ET PERFORMANCE", "items": ["Les premières minutes : bandeau « Bienvenue ×3 », 4 à 5 espèces découvertes en ~10 min", "Changement de marée : annonce « Marée haute ×2 » et badges ×2 sur les créatures", "Arrivée dans une nouvelle zone : grande fenêtre avec anecdote et bouton « Partager »", "Le jeu reste fluide (pas de saccades)", "Le téléphone ne chauffe pas anormalement après 15 minutes", "La batterie ne baisse pas anormalement vite écran allumé"]}], "outro": "Merci beaucoup !"}};
+var UI={en:{h1:'Abysses — Test checklist',phone:'Your phone model (e.g. Samsung Galaxy A52)',note:'Anything else? What you liked, what was confusing…',ok:'✓ Works',ko:'✗ Problem',na:'Not tried',why:'What happened?',done:' checked',send:'Send my results',copy:'Copy',copied:'Copied ✓',saved:'Your answers are saved on this phone only. Nothing is sent until you tap “Send my results”.',subj:'Abysses — test results',res:'ABYSSES — TEST RESULTS',ph:'Phone',okc:'Works',koc:'Problems',nac:'Not tried',nt:'Notes',none:'No problem found 🎉',pr:'Privacy policy'},
+fr:{h1:'Abysses — Checklist de test',phone:'Modèle de ton téléphone (ex. Samsung Galaxy A52)',note:'Autre chose ? Ce que tu as aimé, ce qui n’était pas clair…',ok:'✓ Marche',ko:'✗ Problème',na:'Pas essayé',why:'Que s’est-il passé ?',done:' vérifiés',send:'Envoyer mes résultats',copy:'Copier',copied:'Copié ✓',saved:'Tes réponses sont gardées sur ce téléphone uniquement. Rien n’est envoyé tant que tu n’appuies pas sur « Envoyer mes résultats ».',subj:'Abysses — résultats du test',res:'ABYSSES — RÉSULTATS DU TEST',ph:'Téléphone',okc:'Marche',koc:'Problèmes',nac:'Pas essayé',nt:'Remarques',none:'Aucun problème trouvé 🎉',pr:'Politique de confidentialité'}};
+var K='abysses-checklist-1',st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+st.a=st.a||{};st.w=st.w||{};
+var L=st.l||(/^fr/i.test(location.hash.slice(1)||navigator.language||'')?'fr':'en');
+var open={};
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function total(){var n=0;D.en.secs.forEach(function(s){n+=s.items.length});return n}
+function answered(){var n=0;for(var k in st.a)if(st.a[k])n++;return n}
+function progress(){var a=answered(),t=total();$('bar').style.width=(100*a/t)+'%';$('count').textContent=a+' / '+t+UI[L].done;
+D[L].secs.forEach(function(s,i){var c=0;s.items.forEach(function(_,j){if(st.a[i+'.'+j])c++});var n=document.querySelector('[data-s="'+i+'"]');if(n){n.textContent=c+'/'+s.items.length;n.className='n'+(c===s.items.length?' done':'')}})}
+function draw(){var u=UI[L],d=D[L];document.documentElement.lang=L;document.title=u.h1;
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.className=b.getAttribute('data-l')===L?'on':''});
+$('h1').textContent=u.h1;$('intro').textContent=d.intro;$('lphone').textContent=u.phone;$('lnote').textContent=u.note;$('go').textContent=u.send;$('cp').textContent=u.copy;
+$('foot').innerHTML='';$('foot').appendChild(document.createTextNode(u.saved+' '));var a=document.createElement('a');a.href='privacy.html'+(L==='en'?'#en':'');a.textContent=u.pr;$('foot').appendChild(a);
+var list=$('list');list.innerHTML='';
+d.secs.forEach(function(s,i){var det=document.createElement('details');det.open=open[i]!==undefined?open[i]:i===0;det.ontoggle=function(){open[i]=det.open};
+var sm=document.createElement('summary');sm.textContent=s.title.charAt(0)+s.title.slice(1).toLowerCase();var n=document.createElement('span');n.setAttribute('data-s',i);sm.appendChild(n);det.appendChild(sm);
+s.items.forEach(function(txt,j){var id=i+'.'+j,it=document.createElement('div');it.className='it '+(st.a[id]||'');
+var p=document.createElement('p');p.textContent=txt;it.appendChild(p);var ch=document.createElement('div');ch.className='ch';
+['ok','ko','na'].forEach(function(v){var b=document.createElement('button');b.className=v+(st.a[id]===v?' on':'');b.textContent=u[v];b.onclick=function(){st.a[id]=st.a[id]===v?'':v;save();
+it.className='it '+st.a[id];[].forEach.call(ch.children,function(x){x.classList.toggle('on',x===b&&st.a[id]===v)});progress();if(st.a[id]==='ko')ta.focus()};ch.appendChild(b)});
+it.appendChild(ch);var ta=document.createElement('textarea');ta.placeholder=u.why;ta.value=st.w[id]||'';ta.oninput=function(){st.w[id]=ta.value;save()};it.appendChild(ta);det.appendChild(it)});
+list.appendChild(det)});
+$('phone').value=st.phone||'';$('note').value=st.note||'';progress();links()}
+function report(){var u=UI[L],d=D[L],ko=[],na=0,ok=0;
+d.secs.forEach(function(s,i){s.items.forEach(function(txt,j){var v=st.a[i+'.'+j];if(v==='ok')ok++;else if(v==='ko')ko.push('✗ '+txt+(st.w[i+'.'+j]?'\n   → '+st.w[i+'.'+j].trim():''));else na++})});
+var r=u.res+'\n'+u.ph+' : '+(st.phone||'?')+'\n'+u.okc+' : '+ok+' · '+u.koc+' : '+ko.length+' · '+u.nac+' : '+na+'\n\n'+(ko.length?u.koc+' :\n'+ko.join('\n'):u.none);
+if((st.note||'').trim())r+='\n\n'+u.nt+' :\n'+st.note.trim();return r}
+function links(){var r=report();$('wa').href='https://wa.me/?text='+encodeURIComponent(r);$('mail').href='mailto:ostrel.games@gmail.com?subject='+encodeURIComponent(UI[L].subj)+'&body='+encodeURIComponent(r)}
+function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+$('phone').oninput=function(){st.phone=this.value;save();links()};$('note').oninput=function(){st.note=this.value;save();links()};
+document.addEventListener('click',function(){links()},true);
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){L=st.l=b.getAttribute('data-l');save();draw()}});
+$('go').onclick=function(){var r=report();if(navigator.share){navigator.share({title:UI[L].subj,text:r}).catch(function(){})}else{$('more').classList.add('on')}};
+$('cp').onclick=function(){var r=report();function ok(){toast(UI[L].copied)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(r).then(ok,function(){fb(r);ok()});else{fb(r);ok()}};
+function fb(s){var t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+if(!navigator.share)$('more').classList.add('on');
+draw();
+</script>
+</body></html>
